@@ -36,3 +36,25 @@ class DQNCritic(nn.Module):
         if obs.ndim > 2:
             obs = obs.reshape(obs.shape[0], -1)
         return self.net(obs)
+    
+
+class StateActionCritic(nn.Module):
+    """
+    Critic network for SAC. Maps (state, action) pairs to Q-values.
+    """
+    def __init__(self, ob_dim, ac_dim, n_layers, size):
+        super().__init__()
+        self.net = ptu.build_mlp(
+            input_size=ob_dim + ac_dim,
+            output_size=1,
+            n_layers=n_layers,
+            size=size
+        )
+    
+    def forward(self, obs, acs):
+        """ 
+        Return Q-value for the given state-action pair.
+        """
+        
+        return self.net(torch.cat([obs, acs], dim=-1)).squeeze(-1)
+    
