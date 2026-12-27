@@ -9,7 +9,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "ale-py>=0.12.1",
-    "gymnasium>=1.4.0",
+    "gymnasium[mujoco]>=1.4.0",
     "media>=0.1.6",
     "modal>=1.6.4",
     "moviepy>=1.0.3",
